@@ -69,47 +69,58 @@ input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--b
 #dlg .panel{width:100%}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline:16px;margin:auto;max-width:420px;background:var(--ink);color:var(--on-ink);padding:12px 16px;border-radius:12px;z-index:60;text-align:center;font-weight:700}
 @media(prefers-reduced-motion:no-preference){.toast{animation:up .25s}@keyframes up{from{transform:translateY(10px);opacity:0}}}
+.dot{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:var(--lost);color:#fff;font-size:11px;line-height:18px;text-align:center;margin-inline-start:6px;padding:0 5px}
+.nt{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-bottom:8px}.nt.un{border-inline-start:4px solid var(--tag)}
+@media print{body::before{display:none}body>*:not(#dlg){display:none!important}#dlg{position:static;background:none;padding:0}.noprint{display:none!important}}
 </style>
 </head>
 <body>
 <header><div class="bar"><a class="logo" href="#home"><i></i>مفقودات الجامعة</a><nav id="nav"></nav></div></header>
 <main id="main"></main>
 <script>
-var K="lf_sys_v2",S,view="home",rtype="lost",filter="all",q="",tab="reports",amode="student",aform="login",img="",note="",next="home";
+var K="lf_sys_v3",S,view="home",rtype="lost",filter="all",q="",tab="reports",amode="student",aform="login",img="",note="",next="home";
 var CAT={"محفظة":"👛","موبايل":"📱","مفاتيح":"🔑","كارنيه":"🪪","شنطة":"🎒","كتب":"📚","أخرى":"📦"};
-var ST={pending:"قيد المراجعة",approved:"منشور",rejected:"مرفوض",returned:"اتسلّم"};
+var ST={pending:"قيد المراجعة",approved:"منشور",rejected:"مرفوض",claimed:"قيد التسليم",returned:"اتسلّم",disposed:"تم التخلص"};
+var CST={pending:"قيد المراجعة",approved:"اتقبل، روح الاستلام",rejected:"مرفوض",done:"اتسلّم"};
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function today(){return new Date().toISOString().slice(0,10)}
-function seed(){var d=today();return{users:[],session:null,claims:[],items:[
-{id:1,uid:"seed",type:"lost",title:"محفظة جلد بني",cat:"محفظة",place:"كافيتريا الكلية",date:d,desc:"فيها كارنيه وبطاقة بنك",name:"أحمد",contact:"",img:"",status:"approved"},
-{id:2,uid:"seed",type:"found",title:"مفاتيح عليها ميدالية زرقاء",cat:"مفاتيح",place:"المكتبة المركزية",date:d,desc:"٣ مفاتيح وميدالية صغيرة",name:"سارة",contact:"",img:"",status:"approved"},
-{id:3,uid:"seed",type:"found",title:"كارنيه جامعة",cat:"كارنيه",place:"مدرج ٢",date:d,desc:"باسم طالب بالفرقة الثانية",name:"منى",contact:"",img:"",status:"approved"},
-{id:4,uid:"seed",type:"lost",title:"سماعات بلوتوث سودا",cat:"موبايل",place:"معمل الحاسب",date:d,desc:"علبة بيضاء",name:"كريم",contact:"",img:"",status:"pending"}]}}
-function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.items)S=seed()}
+function seed(){var d=today();return{users:[],session:null,claims:[],notes:[],items:[
+{id:1,uid:"seed",type:"lost",title:"محفظة جلد بني",cat:"محفظة",place:"كافيتريا الكلية",date:d,desc:"فيها كارنيه وبطاقة بنك",name:"أحمد",contact:"",store:"",img:"",status:"approved"},
+{id:2,uid:"seed",type:"found",title:"مفاتيح عليها ميدالية زرقاء",cat:"مفاتيح",place:"المكتبة المركزية",date:d,desc:"٣ مفاتيح وميدالية صغيرة",name:"سارة",contact:"",store:"مكتب المفقودات",img:"",status:"approved"},
+{id:3,uid:"seed",type:"found",title:"كارنيه جامعة",cat:"كارنيه",place:"مدرج ٢",date:d,desc:"باسم طالب بالفرقة الثانية",name:"منى",contact:"",store:"مكتب الأمن",img:"",status:"approved"},
+{id:4,uid:"seed",type:"lost",title:"سماعات بلوتوث سودا",cat:"موبايل",place:"معمل الحاسب",date:d,desc:"علبة بيضاء",name:"كريم",contact:"",store:"",img:"",status:"pending"}]}}
+function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.items)S=seed();S.notes=S.notes||[]}
 function save(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}}
-function say(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2800)}
+function say(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3000)}
 async function H(s){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("lf:"+s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}catch(e){return btoa(unescape(encodeURIComponent("lf:"+s)))}}
 function adm(){return S.session&&S.session.role==="admin"}
 function stu(){return S.session&&S.session.role==="student"}
 function itemById(id){return S.items.find(function(i){return i.id===id})}
 function count(f){return S.items.filter(f).length}
+function unread(){return stu()?S.notes.filter(function(n){return n.uid===S.session.id&&!n.read}).length:0}
+function notify(uid,text){if(uid&&uid!=="seed")S.notes.push({id:Date.now()+Math.random(),uid:uid,text:text,date:today(),read:false})}
 function pic(i,cls){var ok=i.img&&i.img.indexOf("data:image/")===0;return ok?'<img class="'+cls+'" src="'+esc(i.img)+'" alt="'+esc(i.title)+'">':'<div class="'+cls+(cls==="ph"?" ph0":"")+'">'+(CAT[i.cat]||"📦")+'</div>'}
 
-function card(i,btn){var lost=i.type==="lost",done=i.status==="returned";
-return'<div class="tagc '+i.type+(done?" done":"")+'"><div class="kind">'+(lost?"مفقود":"موجود")+' · '+esc(i.cat)+'</div><h3>'+esc(i.title)+'</h3>'+pic(i,"ph")+'<div class="meta">'+esc(i.place)+' · '+esc(i.date)+'</div><p>'+esc(i.desc)+'</p>'+
-(done?'<span class="badge">اتسلّم لصاحبه</span>':btn?'<button class="btn sm" data-act="claim" data-id="'+i.id+'">'+(lost?"أنا لقيته":"ده بتاعي")+'</button>':'')+'</div>'}
+function words(s){return String(s).toLowerCase().split(/[\s,،.\-_\/]+/).filter(function(w){return w.length>2})}
+function runMatch(a){S.items.forEach(function(b){
+if(b.id===a.id||b.type===a.type||b.status!=="approved"||b.cat!==a.cat)return;
+var wa=words(a.title+" "+a.desc),wb=words(b.title+" "+b.desc);if(!wa.some(function(w){return wb.indexOf(w)>-1}))return;
+[[a,b],[b,a]].forEach(function(p){notify(p[0].uid,"🔔 فيه "+(p[1].type==="found"?"غرض موجود":"بلاغ مفقود")+' ممكن يطابق بلاغك "'+p[0].title+'": '+p[1].title+" ("+p[1].place+")")})})}
+
+function card(i,btn){var lost=i.type==="lost";
+return'<div class="tagc '+i.type+(i.status==="returned"?" done":"")+'"><div class="kind">'+(lost?"مفقود":"موجود")+' · '+esc(i.cat)+'</div><h3>'+esc(i.title)+'</h3>'+pic(i,"ph")+'<div class="meta">'+esc(i.place)+' · '+esc(i.date)+(i.store?'<br>محفوظ في: '+esc(i.store):'')+'</div><p>'+esc(i.desc)+'</p>'+
+(i.status==="returned"?'<span class="badge">اتسلّم لصاحبه</span>':i.status==="claimed"?'<span class="badge">قيد التسليم</span>':btn?'<button class="btn sm" data-act="claim" data-id="'+i.id+'">'+(lost?"أنا لقيته":"ده بتاعي")+'</button>':'')+'</div>'}
 function pub(t){return S.items.filter(function(i){return i.type===t&&i.status==="approved"}).slice(-3).reverse()}
 function sect(t,title){var l=pub(t);return'<div class="row sp"><h2>'+title+'</h2><a class="btn ghost sm" href="#items" data-f="'+t+'">عرض الكل</a></div>'+(l.length?'<div class="grid">'+l.map(function(i){return card(i,false)}).join("")+'</div>':'<div class="empty">مفيش أغراض منشورة لسه.</div>')}
 
 function home(){
-return'<div class="hero"><h1>ضاع منك حاجة في الجامعة؟ أو لقيت حاجة مش بتاعتك؟</h1><p class="mu">نظام واحد بيجمع المفقودات والموجودات. الطالب يبلّغ ويرفع صورة، والإدارة تراجع وتسلّم الغرض لصاحبه.</p><div class="row"><a class="btn tag" href="#report">بلّغ عن غرض</a><a class="btn ghost" href="#items">دوّر على غرضك</a></div></div>'+
+return'<div class="hero"><h1>ضاع منك حاجة في الجامعة؟ أو لقيت حاجة مش بتاعتك؟</h1><p class="mu">نظام واحد بيجمع المفقودات والموجودات. الطالب يبلّغ ويرفع صورة، والنظام بيطابق ويبلّغك، والإدارة تراجع وتسلّم الغرض لصاحبه.</p><div class="row"><a class="btn tag" href="#report">بلّغ عن غرض</a><a class="btn ghost" href="#items">دوّر على غرضك</a></div></div>'+
 '<div class="stats"><div class="stat"><b>'+count(function(i){return i.type==="lost"&&i.status==="approved"})+'</b>مفقود دلوقتي</div><div class="stat"><b>'+count(function(i){return i.type==="found"&&i.status==="approved"})+'</b>موجود في الإدارة</div><div class="stat"><b>'+count(function(i){return i.status==="returned"})+'</b>اتسلّم لصاحبه</div></div>'+
-'<div class="steps"><div class="step"><b>١. سجّل دخولك</b>كل طالب له حساب باسمه وكوده الجامعي، والإدارة لها دخول منفصل.</div><div class="step"><b>٢. بلّغ</b>اكتب وصف الغرض وارفع صورته، والإدارة بتراجع البلاغ قبل نشره.</div><div class="step"><b>٣. اطلب الاستلام</b>دوّر بين الأغراض المنشورة وابعت طلب استلام بإثبات، والإدارة توافق وتسلّم.</div></div>'+
+'<div class="steps"><div class="step"><b>١. سجّل دخولك</b>كل طالب له حساب باسمه وكوده الجامعي، والإدارة لها دخول منفصل.</div><div class="step"><b>٢. بلّغ</b>اكتب وصف الغرض وارفع صورته، والإدارة بتراجع البلاغ قبل نشره. والنظام بيدوّر على مطابقة وبيبعتلك إشعار.</div><div class="step"><b>٣. اطلب الاستلام</b>ابعت طلب بإثبات، ولو اتقبل روح مكتب المفقودات بالكارنيه الجامعي واستلم الإيصال.</div></div>'+
 sect("lost","آخر المفقودات")+sect("found","آخر الموجودات")}
 
-function login(){
-var s=amode==="student",reg=s&&aform==="reg";
+function login(){var s=amode==="student",reg=s&&aform==="reg";
 return'<h1 class="s">تسجيل الدخول</h1><div class="panel">'+(note?'<div class="note">'+esc(note)+'</div>':'')+
 '<div class="seg"><button data-act="amode" data-m="student" class="'+(s?"on":"")+'">طالب</button><button data-act="amode" data-m="admin" class="'+(s?"":"on")+'">إدارة</button></div>'+
 (s?'<div class="seg"><button data-act="aform" data-m="login" class="'+(reg?"":"on")+'">دخول</button><button data-act="aform" data-m="reg" class="'+(reg?"on":"")+'">حساب جديد</button></div>':'')+
@@ -123,6 +134,7 @@ return'<h1 class="s">بلّغ عن غرض</h1><div class="panel"><div class="seg
 '<label for="f_title">اسم الغرض</label><input id="f_title" placeholder="مثلاً: محفظة جلد بني">'+
 '<label for="f_cat">النوع</label><select id="f_cat">'+Object.keys(CAT).map(function(c){return"<option>"+c+"</option>"}).join("")+'</select>'+
 '<label for="f_place" id="l_place">'+(o?"آخر مكان كان فيه":"المكان اللي لقيته فيه")+'</label><input id="f_place" placeholder="مثلاً: مدرج ٣">'+
+'<div id="w_store" style="display:'+(o?"none":"block")+'"><label for="f_store">مكان تخزين الغرض دلوقتي</label><input id="f_store" placeholder="مثلاً: مكتب المفقودات، مكتب الأمن"></div>'+
 '<label for="f_date">التاريخ</label><input id="f_date" type="date" value="'+today()+'">'+
 '<label for="f_desc">وصف الغرض</label><textarea id="f_desc" rows="3" placeholder="لون، علامة مميزة، محتويات..."></textarea>'+
 '<label for="f_img">صورة الغرض</label><input id="f_img" type="file" accept="image/*"><div id="prev" style="margin-top:8px"></div>'+
@@ -130,38 +142,51 @@ return'<h1 class="s">بلّغ عن غرض</h1><div class="panel"><div class="seg
 '<p></p><button class="btn tag" data-act="submit">إرسال البلاغ للإدارة</button></div>'}
 
 function listHTML(){
-var r=S.items.filter(function(i){return(i.status==="approved"||i.status==="returned")&&(filter==="all"||i.type===filter)&&(!q||(i.title+i.place+i.desc+i.cat).indexOf(q)>-1)}).reverse();
+var r=S.items.filter(function(i){return(i.status==="approved"||i.status==="claimed"||i.status==="returned")&&(filter==="all"||i.type===filter)&&(!q||(i.title+i.place+i.desc+i.cat).indexOf(q)>-1)}).reverse();
 return r.length?'<div class="grid">'+r.map(function(i){return card(i,true)}).join("")+'</div>':'<div class="empty">مفيش أغراض مطابقة. جرّب كلمة تانية أو بلّغ عن غرضك.</div>'}
 function items(){return'<h1 class="s">الأغراض</h1><div class="filters"><input id="q" placeholder="ابحث باسم الغرض أو المكان أو الوصف" value="'+esc(q)+'">'+
 [["all","الكل"],["lost","مفقود"],["found","موجود"]].map(function(f){return'<button class="btn ghost sm fb'+(filter===f[0]?" on":"")+'" data-act="filter" data-f="'+f[0]+'">'+f[1]+'</button>'}).join("")+'</div><div id="list">'+listHTML()+'</div>'}
 
-function account(){var u=S.session.id,mine=S.items.filter(function(i){return i.uid===u}).reverse(),cl=S.claims.filter(function(c){return c.uid===u}).reverse();
-return'<h1 class="s">حسابي</h1><h2>بلاغاتي</h2>'+(mine.length?mine.map(function(i){return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+(i.type==="lost"?"مفقود":"موجود")+': '+esc(i.title)+'</b><div class="meta">'+esc(i.place)+' · '+esc(i.date)+'</div></div><span class="badge">'+ST[i.status]+'</span></div>'}).join(""):'<div class="empty">لسه ما بلّغتش عن حاجة.</div>')+
-'<h2>طلبات الاستلام</h2>'+(cl.length?cl.map(function(c){var i=itemById(c.itemId)||{title:"؟"};return'<div class="item"><div class="tx"><b>'+esc(i.title)+'</b><div class="meta">'+esc(c.proof)+'</div></div><span class="badge">'+ST[c.status]+'</span></div>'}).join(""):'<div class="empty">مفيش طلبات استلام.</div>')}
+function account(){var u=S.session.id,mine=S.items.filter(function(i){return i.uid===u}).reverse(),cl=S.claims.filter(function(c){return c.uid===u}).reverse(),nt=S.notes.filter(function(n){return n.uid===u}).reverse();
+return'<h1 class="s">حسابي</h1><h2>الإشعارات</h2>'+(nt.length?nt.map(function(n){return'<div class="nt'+(n.read?"":" un")+'">'+esc(n.text)+'<div class="meta" style="margin:0">'+esc(n.date)+'</div></div>'}).join(""):'<div class="empty">مفيش إشعارات.</div>')+
+'<h2>بلاغاتي</h2>'+(mine.length?mine.map(function(i){return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+(i.type==="lost"?"مفقود":"موجود")+': '+esc(i.title)+'</b><div class="meta">'+esc(i.place)+' · '+esc(i.date)+'</div></div><span class="badge">'+ST[i.status]+'</span></div>'}).join(""):'<div class="empty">لسه ما بلّغتش عن حاجة.</div>')+
+'<h2>طلبات الاستلام</h2>'+(cl.length?cl.map(function(c){var i=itemById(c.itemId)||{title:"؟"};return'<div class="item"><div class="tx"><b>'+esc(i.title)+'</b><div class="meta">'+esc(c.proof)+'</div></div><span class="badge">'+CST[c.status]+'</span>'+(c.status==="done"?'<button class="btn ghost sm" data-act="rcpt" data-id="'+c.id+'">الإيصال</button>':'')+'</div>'}).join(""):'<div class="empty">مفيش طلبات استلام.</div>')}
 
+function irow(i,btns){return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+(i.type==="lost"?"مفقود":"موجود")+': '+esc(i.title)+'</b><div class="meta">'+esc(i.place)+' · '+esc(i.date)+' · '+esc(i.name)+(i.contact?' ('+esc(i.contact)+')':'')+(i.store?'<br>مكان التخزين: '+esc(i.store):'')+'<br>'+esc(i.desc)+'</div></div><div class="row">'+btns+'</div></div>'}
+function crow(c,btns){var i=itemById(c.itemId)||{title:"؟",cat:""};return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+esc(i.title)+'</b><div class="meta">مقدّم الطلب: '+esc(c.name)+' ('+esc(c.uid)+')<br>الإثبات: '+esc(c.proof)+'</div></div><div class="row">'+btns+'</div></div>'}
 function admin(){
-var pend=S.items.filter(function(i){return i.status==="pending"}),cl=S.claims.filter(function(c){return c.status==="pending"});
-var h='<h1 class="s">لوحة الإدارة</h1><div class="stats"><div class="stat"><b>'+S.users.length+'</b>طلاب مسجّلين</div><div class="stat"><b>'+pend.length+'</b>بلاغات منتظرة</div><div class="stat"><b>'+cl.length+'</b>طلبات استلام</div><div class="stat"><b>'+count(function(i){return i.status==="returned"})+'</b>اتسلّم</div></div>'+
-'<div class="tabs"><button class="btn sm'+(tab==="reports"?"":" ghost")+'" data-act="tab" data-t="reports">البلاغات الجديدة ('+pend.length+')</button><button class="btn sm'+(tab==="claims"?"":" ghost")+'" data-act="tab" data-t="claims">طلبات الاستلام ('+cl.length+')</button></div>';
-if(tab==="reports")return h+(pend.length?pend.map(function(i){return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+(i.type==="lost"?"مفقود":"موجود")+': '+esc(i.title)+'</b><div class="meta">'+esc(i.place)+' · '+esc(i.date)+' · '+esc(i.name)+(i.contact?' ('+esc(i.contact)+')':'')+'<br>'+esc(i.desc)+'</div></div><div class="row"><button class="btn ok sm" data-act="appr" data-id="'+i.id+'">قبول ونشر</button><button class="btn no sm" data-act="rej" data-id="'+i.id+'">رفض</button></div></div>'}).join(""):'<div class="empty">مفيش بلاغات جديدة للمراجعة.</div>');
-return h+(cl.length?cl.map(function(c){var i=itemById(c.itemId)||{title:"؟",cat:""};return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+esc(i.title)+'</b><div class="meta">مقدّم الطلب: '+esc(c.name)+' ('+esc(c.uid)+')<br>الإثبات: '+esc(c.proof)+'</div></div><div class="row"><button class="btn ok sm" data-act="cok" data-id="'+c.id+'">قبول وتسليم</button><button class="btn no sm" data-act="cno" data-id="'+c.id+'">رفض</button></div></div>'}).join(""):'<div class="empty">مفيش طلبات استلام دلوقتي.</div>')}
+var pend=S.items.filter(function(i){return i.status==="pending"}),cl=S.claims.filter(function(c){return c.status==="pending"}),rd=S.claims.filter(function(c){return c.status==="approved"}),stock=S.items.filter(function(i){return i.status==="approved"});
+var T=[["reports","البلاغات الجديدة",pend.length],["claims","طلبات الاستلام",cl.length],["hand","جاهز للتسليم",rd.length],["stock","المخزون",stock.length]];
+var h='<h1 class="s">لوحة الإدارة</h1><div class="stats"><div class="stat"><b>'+S.users.length+'</b>طلاب مسجّلين</div><div class="stat"><b>'+pend.length+'</b>بلاغات منتظرة</div><div class="stat"><b>'+cl.length+'</b>طلبات استلام</div><div class="stat"><b>'+count(function(i){return i.status==="returned"})+'</b>اتسلّم</div></div><div class="tabs" style="flex-wrap:wrap">'+
+T.map(function(t){return'<button class="btn sm'+(tab===t[0]?"":" ghost")+'" data-act="tab" data-t="'+t[0]+'">'+t[1]+' ('+t[2]+')</button>'}).join("")+'</div>';
+var E=function(m){return'<div class="empty">'+m+'</div>'};
+if(tab==="reports")return h+(pend.length?pend.map(function(i){return irow(i,'<button class="btn ok sm" data-act="appr" data-id="'+i.id+'">قبول ونشر</button><button class="btn no sm" data-act="rej" data-id="'+i.id+'">رفض</button>')}).join(""):E("مفيش بلاغات جديدة للمراجعة."));
+if(tab==="claims")return h+(cl.length?cl.map(function(c){return crow(c,'<button class="btn ok sm" data-act="cok" data-id="'+c.id+'">قبول</button><button class="btn no sm" data-act="cno" data-id="'+c.id+'">رفض</button>')}).join(""):E("مفيش طلبات استلام دلوقتي."));
+if(tab==="hand")return h+(rd.length?rd.map(function(c){return crow(c,'<button class="btn tag sm" data-act="hand" data-id="'+c.id+'">تحقق من الكارنيه وسلّم</button>')}).join(""):E("مفيش طلبات جاهزة للتسليم."));
+return h+(stock.length?stock.map(function(i){return irow(i,'<span class="badge">'+ST[i.status]+'</span><button class="btn ghost sm" data-act="disp" data-id="'+i.id+'">تم التخلص منه</button>')}).join(""):E("المخزون فاضي."))}
 
-function renderNav(){var l=[["home","الرئيسية"],["items","الأغراض"]];
-if(stu())l.push(["report","بلّغ"],["account","حسابي"]);else if(adm())l.push(["admin","لوحة الإدارة"]);else l.push(["report","بلّغ"]);
+function renderNav(){var l=[["home","الرئيسية"],["items","الأغراض"]],n=unread();
+if(stu())l.push(["report","بلّغ"],["account","حسابي"+(n?'<span class="dot">'+n+'</span>':"")]);else if(adm())l.push(["admin","لوحة الإدارة"]);else l.push(["report","بلّغ"]);
 var h=l.map(function(x){return'<a href="#'+x[0]+'" class="'+(view===x[0]?"on":"")+'">'+x[1]+'</a>'}).join("");
 if(S.session)h+='<span class="who">'+esc(adm()?"الإدارة":S.session.name)+'</span><button data-act="logout">خروج</button>';else h+='<a href="#login" class="'+(view==="login"?"on":"")+'">دخول</a>';
 $("#nav").innerHTML=h}
-function render(){renderNav();$("#main").innerHTML=({home:home,login:login,report:report,items:items,account:account,admin:admin})[view]()}
+function render(){var html=({home:home,login:login,report:report,items:items,account:account,admin:admin})[view]();
+if(view==="account"){S.notes.forEach(function(n){if(n.uid===S.session.id)n.read=true});save()}
+renderNav();$("#main").innerHTML=html}
 function route(){var h=location.hash.slice(1);if(["home","items","report","account","login","admin"].indexOf(h)<0)h="home";
 if((h==="report"||h==="account")&&!stu()){next=h;note="سجّل دخولك كطالب الأول عشان تكمّل.";amode="student";h="login"}
 else if(h==="admin"&&!adm()){next=h;note="الدخول للإدارة بحساب الإدارة فقط.";amode="admin";h="login"}
 else if(h!=="login")note="";
 if(h==="report")img="";view=h;render();window.scrollTo(0,0)}
 
+function dlg(html){var d=document.createElement("div");d.id="dlg";d.innerHTML='<div class="panel" role="dialog">'+html+'</div>';document.body.appendChild(d)}
 function openClaim(id){if(!stu()){next="items";note="سجّل دخولك كطالب عشان تبعت طلب استلام.";amode="student";location.hash="login";return}
-var i=itemById(id);if(!i)return;var d=document.createElement("div");d.id="dlg";
-d.innerHTML='<div class="panel" role="dialog" aria-label="طلب استلام"><h2 style="margin-top:0">طلب استلام: '+esc(i.title)+'</h2><label for="c_proof">إثبات إنه بتاعك</label><textarea id="c_proof" rows="3" placeholder="علامة مميزة، محتويات، تفاصيل مفيش غيرك يعرفها..."></textarea><div class="row" style="margin-top:14px"><button class="btn tag" data-act="csend" data-id="'+id+'">إرسال الطلب</button><button class="btn ghost" data-act="cclose">إلغاء</button></div></div>';
-document.body.appendChild(d)}
+var i=itemById(id);if(!i)return;
+dlg('<h2 style="margin-top:0">طلب استلام: '+esc(i.title)+'</h2><label for="c_proof">إثبات إنه بتاعك</label><textarea id="c_proof" rows="3" placeholder="علامة مميزة، محتويات، تفاصيل مفيش غيرك يعرفها..."></textarea><div class="row" style="margin-top:14px"><button class="btn tag" data-act="csend" data-id="'+id+'">إرسال الطلب</button><button class="btn ghost" data-act="cclose">إلغاء</button></div>')}
+function openHand(id){var c=S.claims.find(function(x){return x.id===id}),i=itemById(c.itemId);
+dlg('<h2 style="margin-top:0">تسليم: '+esc(i.title)+'</h2><p>المستلم: <b>'+esc(c.name)+'</b>. اطلب منه الكارنيه الجامعي واكتب الكود الظاهر عليه.</p><label for="h_id">الكود الجامعي من الكارنيه</label><input id="h_id"><div class="row" style="margin-top:14px"><button class="btn ok" data-act="hdone" data-id="'+id+'">تأكيد التسليم</button><button class="btn ghost" data-act="cclose">إلغاء</button></div>')}
+function showReceipt(c){var i=itemById(c.itemId)||{},r=c.receipt;
+dlg('<h2 style="margin-top:0">إيصال استلام</h2><p>رقم الإيصال: <b>'+esc(r.no)+'</b></p><p>الغرض: '+esc(i.title)+'</p><p>المستلم: '+esc(c.name)+' ('+esc(c.uid)+')</p><p>تاريخ التسليم: '+esc(r.date)+'</p><p class="mu">تم التحقق من الكارنيه الجامعي بواسطة الإدارة.</p><div class="row noprint"><button class="btn tag" data-act="print">طباعة</button><button class="btn ghost" data-act="cclose">إغلاق</button></div>')}
 
 document.addEventListener("click",async function(e){
 var b=e.target.closest("[data-act]");if(!b){var fl=e.target.closest("a[data-f]");if(fl){filter=fl.dataset.f}if(e.target.id==="dlg")e.target.remove();return}
@@ -175,19 +200,27 @@ else if(a==="auth"){var uid=v("a_id"),pw=v("a_pw");if(!uid||!pw){say("اكتب �
  else{var u=S.users.find(function(x){return x.id===uid}),h2=await H(pw);if(!u||u.hash!==h2){say("الكود أو كلمة المرور غلط");return}S.session={role:"student",id:u.id,name:u.name}}
  save();note="";say("أهلاً "+S.session.name);location.hash=adm()?"admin":(next==="admin"?"home":next||"home");next="home";route()}
 else if(a==="logout"){S.session=null;save();location.hash="home";route()}
-else if(a==="rtype"){rtype=b.dataset.t;document.querySelectorAll(".seg button").forEach(function(s){s.classList.toggle("on",s.dataset.t===rtype)});$("#l_place").textContent=rtype==="lost"?"آخر مكان كان فيه":"المكان اللي لقيته فيه"}
+else if(a==="rtype"){rtype=b.dataset.t;document.querySelectorAll(".seg button").forEach(function(s){s.classList.toggle("on",s.dataset.t===rtype)});$("#l_place").textContent=rtype==="lost"?"آخر مكان كان فيه":"المكان اللي لقيته فيه";$("#w_store").style.display=rtype==="found"?"block":"none"}
 else if(a==="submit"){if(!v("f_title")||!v("f_place")||!v("f_desc")){say("كمّل اسم الغرض والمكان والوصف");return}
- var it={id:Date.now(),uid:S.session.id,name:S.session.name,type:rtype,title:v("f_title"),cat:$("#f_cat").value,place:v("f_place"),date:v("f_date"),desc:v("f_desc"),contact:v("f_contact"),img:img,status:"pending"};
+ var it={id:Date.now(),uid:S.session.id,name:S.session.name,type:rtype,title:v("f_title"),cat:$("#f_cat").value,place:v("f_place"),date:v("f_date"),desc:v("f_desc"),contact:v("f_contact"),store:rtype==="found"?v("f_store"):"",img:img,status:"pending"};
  S.items.push(it);if(!save()){S.items.pop();say("المساحة امتلت، جرّب صورة أصغر");return}say("اتبعت البلاغ للإدارة للمراجعة");location.hash="account"}
 else if(a==="filter"){filter=b.dataset.f;render()}
 else if(a==="claim")openClaim(id);
 else if(a==="cclose")$("#dlg").remove();
-else if(a==="csend"){if(!v("c_proof")){say("اكتب الإثبات");return}S.claims.push({id:Date.now(),itemId:id,uid:S.session.id,name:S.session.name,proof:v("c_proof"),status:"pending"});save();$("#dlg").remove();say("اتبعت طلب الاستلام للإدارة")}
+else if(a==="csend"){if(!v("c_proof")){say("اكتب الإثبات");return}var t0=itemById(id);S.claims.push({id:Date.now(),itemId:id,uid:S.session.id,name:S.session.name,proof:v("c_proof"),status:"pending"});notify(S.session.id,'📨 اتبعت طلب استلامك لـ "'+t0.title+'" للإدارة.');save();$("#dlg").remove();renderNav();say("اتبعت طلب الاستلام للإدارة")}
 else if(a==="tab"){tab=b.dataset.t;render()}
-else if(a==="appr"||a==="rej"){itemById(id).status=a==="appr"?"approved":"rejected";save();render();say(a==="appr"?"اتنشر البلاغ":"اترفض البلاغ")}
-else if(a==="cok"||a==="cno"){var c=S.claims.find(function(x){return x.id===id});
- if(a==="cok"){c.status="approved";var t=itemById(c.itemId);if(t)t.status="returned";S.claims.forEach(function(x){if(x.itemId===c.itemId&&x.status==="pending")x.status="rejected"})}else c.status="rejected";
- save();render();say(a==="cok"?"اتسلّم الغرض":"اترفض الطلب")}});
+else if(a==="appr"||a==="rej"){var it2=itemById(id),ok=a==="appr";it2.status=ok?"approved":"rejected";notify(it2.uid,ok?'✅ اتنشر بلاغك "'+it2.title+'".':'❌ اترفض بلاغك "'+it2.title+'".');if(ok)runMatch(it2);save();render();say(ok?"اتنشر البلاغ":"اترفض البلاغ")}
+else if(a==="cok"||a==="cno"){var c=S.claims.find(function(x){return x.id===id}),t=itemById(c.itemId);
+ if(a==="cok"){c.status="approved";t.status="claimed";notify(c.uid,'✅ اتقبل طلب استلامك لـ "'+t.title+'". روح '+(t.store||"مكتب المفقودات")+' ومعاك الكارنيه الجامعي.');
+  S.claims.forEach(function(x){if(x.itemId===c.itemId&&x.status==="pending"){x.status="rejected";notify(x.uid,'❌ اترفض طلبك لـ "'+t.title+'" لأن الغرض اتحجز لطلب تاني.')}})}
+ else{c.status="rejected";notify(c.uid,'❌ اترفض طلب استلامك لـ "'+t.title+'". تقدر تقدّم طلب جديد بإثبات أوضح.')}
+ save();render();say(a==="cok"?"اتقبل الطلب وبعتنا تعليمات الاستلام":"اترفض الطلب")}
+else if(a==="hand")openHand(id);
+else if(a==="hdone"){var c2=S.claims.find(function(x){return x.id===id});if(v("h_id")!==c2.uid){say("الكود الجامعي مش مطابق للمستلم");return}
+ var t2=itemById(c2.itemId);c2.status="done";t2.status="returned";c2.receipt={no:"R-"+String(Date.now()).slice(-6),date:today()};notify(c2.uid,'📦 اتسلّم "'+t2.title+'" ليك. رقم الإيصال '+c2.receipt.no);save();$("#dlg").remove();render();showReceipt(c2)}
+else if(a==="disp"){itemById(id).status="disposed";save();render();say("اتصنّف كمتخلَّص منه")}
+else if(a==="rcpt")showReceipt(S.claims.find(function(x){return x.id===id}));
+else if(a==="print")window.print()});
 document.addEventListener("input",function(e){if(e.target.id==="q"){q=e.target.value.trim();$("#list").innerHTML=listHTML()}});
 document.addEventListener("change",function(e){if(e.target.id!=="f_img")return;var f=e.target.files[0];if(!f)return;var r=new FileReader();
 r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);img=c.toDataURL("image/jpeg",.7);$("#prev").innerHTML='<img class="ph" src="'+img+'" alt="معاينة الصورة">'};im.onerror=function(){say("الملف ده مش صورة")};im.src=r.result};r.readAsDataURL(f)});
