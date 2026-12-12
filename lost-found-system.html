@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مفقودات الجامعة</title>
+<meta name="claude:search" content="نظام إدارة مفقودات الجامعة: صفحة رئيسية تعرض فكرة النظام والأغراض المفقودة والموجودة، تسجيل دخول منفصل للطلاب والإدارة، بلاغ بوصف ورفع صورة، بحث بين الأغراض، ولوحة إدارة لمراجعة البلاغات وطلبات الاستلام. واجهة عربية بتصميم بطاقات شبيهة بتاجات الحقائب. شبيه بنظام Lost and Found الجامعي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--tx:#14213d;--mu:#5d6b82;--bd:#d8dfeb;--ink:#14213d;--on-ink:#fff;--tag:#ffc933;--lost:#d9485f;--found:#0f766e;--ok:#15803d;--soft:#f5f7fb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--card:#161d30;--tx:#e8edf7;--mu:#9aa7c0;--bd:#2a3550;--ink:#e8edf7;--on-ink:#0d1220;--lost:#ff7389;--found:#3cc4b4;--ok:#4ade80;--soft:#1b2440}}
+:root[data-theme="dark"]{--bg:#0d1220;--card:#161d30;--tx:#e8edf7;--mu:#9aa7c0;--bd:#2a3550;--ink:#e8edf7;--on-ink:#0d1220;--lost:#ff7389;--found:#3cc4b4;--ok:#4ade80;--soft:#1b2440}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7;font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:11}
+.bar{max-width:1000px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;color:var(--tx);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:8px 8px 8px 3px;background:var(--tag);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;top:5px;inset-inline-start:5px;width:7px;height:7px;border-radius:50%;background:var(--card)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto;align-items:center}
+nav a,nav button{font:inherit;color:var(--mu);text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:500;font-size:15px;background:none;border:0;cursor:pointer}
+nav a.on{background:var(--ink);color:var(--on-ink)}
+nav .who{font-size:13px;color:var(--mu);padding:0 6px}
+main{max-width:1000px;margin:auto;padding:22px 16px 60px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.25;margin:0 0 10px;font-weight:800}
+h1.s{font-size:30px}h2{font-size:22px;margin:26px 0 8px}
+p{margin:0 0 12px}.mu{color:var(--mu)}
+.hero{padding:26px 0 8px;max-width:660px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--ink);color:var(--on-ink);text-decoration:none;display:inline-block}
+.btn.tag{background:var(--tag);color:#14213d}.btn.ghost{background:transparent;color:var(--tx);border:1.5px solid var(--bd)}
+.btn.ok{background:var(--ok);color:#fff}.btn.no{background:var(--lost);color:#fff}.btn.sm{padding:6px 12px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible,nav button:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.sp{justify-content:space-between;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.step{background:var(--soft);border-radius:14px;padding:16px;border:1px dashed var(--bd)}.step b{display:block;margin-bottom:4px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;max-width:560px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:9px 12px}
+.seg{display:flex;gap:6px;margin-bottom:6px}
+.seg button{flex:1;font:inherit;font-weight:700;padding:10px;border-radius:10px;border:1.5px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.seg button.on[data-t="lost"]{background:var(--lost);color:#fff;border-color:var(--lost)}
+.seg button.on[data-t="found"]{background:var(--found);color:#fff;border-color:var(--found)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:14px}
+.tagc{background:var(--card);border:1px solid var(--bd);border-radius:6px 6px 18px 18px;padding:34px 14px 14px;position:relative;border-top:6px solid var(--c)}
+.tagc::before{content:"";position:absolute;top:10px;inset-inline-start:50%;margin-inline-start:-7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:1.5px solid var(--bd)}
+.tagc.lost{--c:var(--lost)}.tagc.found{--c:var(--found)}.tagc.done{opacity:.6}
+.kind{font-weight:800;font-size:13px;color:var(--c)}
+.tagc h3{margin:2px 0 6px;font-size:18px}
+.meta{font-size:14px;color:var(--mu);margin-bottom:8px}
+.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin-bottom:10px;background:var(--soft)}
+.ph0{display:flex;align-items:center;justify-content:center;font-size:44px}
+.th{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--soft);flex:none;display:flex;align-items:center;justify-content:center;font-size:28px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--bd)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filters input{max-width:260px}
+.fb.on{background:var(--ink);color:var(--on-ink)}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.item .tx{flex:1;min-width:200px}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.empty{padding:26px;text-align:center;color:var(--mu);border:1.5px dashed var(--bd);border-radius:14px}
+.note{background:var(--soft);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+#dlg{position:fixed;inset:0;background:rgba(10,15,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+#dlg .panel{width:100%}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline:16px;margin:auto;max-width:420px;background:var(--ink);color:var(--on-ink);padding:12px 16px;border-radius:12px;z-index:60;text-align:center;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.toast{animation:up .25s}@keyframes up{from{transform:translateY(10px);opacity:0}}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#home"><i></i>مفقودات الجامعة</a><nav id="nav"></nav></div></header>
+<main id="main"></main>
+<script>
+var K="lf_sys_v2",S,view="home",rtype="lost",filter="all",q="",tab="reports",amode="student",aform="login",img="",note="",next="home";
+var CAT={"محفظة":"👛","موبايل":"📱","مفاتيح":"🔑","كارنيه":"🪪","شنطة":"🎒","كتب":"📚","أخرى":"📦"};
+var ST={pending:"قيد المراجعة",approved:"منشور",rejected:"مرفوض",returned:"اتسلّم"};
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function today(){return new Date().toISOString().slice(0,10)}
+function seed(){var d=today();return{users:[],session:null,claims:[],items:[
+{id:1,uid:"seed",type:"lost",title:"محفظة جلد بني",cat:"محفظة",place:"كافيتريا الكلية",date:d,desc:"فيها كارنيه وبطاقة بنك",name:"أحمد",contact:"",img:"",status:"approved"},
+{id:2,uid:"seed",type:"found",title:"مفاتيح عليها ميدالية زرقاء",cat:"مفاتيح",place:"المكتبة المركزية",date:d,desc:"٣ مفاتيح وميدالية صغيرة",name:"سارة",contact:"",img:"",status:"approved"},
+{id:3,uid:"seed",type:"found",title:"كارنيه جامعة",cat:"كارنيه",place:"مدرج ٢",date:d,desc:"باسم طالب بالفرقة الثانية",name:"منى",contact:"",img:"",status:"approved"},
+{id:4,uid:"seed",type:"lost",title:"سماعات بلوتوث سودا",cat:"موبايل",place:"معمل الحاسب",date:d,desc:"علبة بيضاء",name:"كريم",contact:"",img:"",status:"pending"}]}}
+function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.items)S=seed()}
+function save(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}}
+function say(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2800)}
+async function H(s){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("lf:"+s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}catch(e){return btoa(unescape(encodeURIComponent("lf:"+s)))}}
+function adm(){return S.session&&S.session.role==="admin"}
+function stu(){return S.session&&S.session.role==="student"}
+function itemById(id){return S.items.find(function(i){return i.id===id})}
+function count(f){return S.items.filter(f).length}
+function pic(i,cls){var ok=i.img&&i.img.indexOf("data:image/")===0;return ok?'<img class="'+cls+'" src="'+esc(i.img)+'" alt="'+esc(i.title)+'">':'<div class="'+cls+(cls==="ph"?" ph0":"")+'">'+(CAT[i.cat]||"📦")+'</div>'}
+
+function card(i,btn){var lost=i.type==="lost",done=i.status==="returned";
+return'<div class="tagc '+i.type+(done?" done":"")+'"><div class="kind">'+(lost?"مفقود":"موجود")+' · '+esc(i.cat)+'</div><h3>'+esc(i.title)+'</h3>'+pic(i,"ph")+'<div class="meta">'+esc(i.place)+' · '+esc(i.date)+'</div><p>'+esc(i.desc)+'</p>'+
+(done?'<span class="badge">اتسلّم لصاحبه</span>':btn?'<button class="btn sm" data-act="claim" data-id="'+i.id+'">'+(lost?"أنا لقيته":"ده بتاعي")+'</button>':'')+'</div>'}
+function pub(t){return S.items.filter(function(i){return i.type===t&&i.status==="approved"}).slice(-3).reverse()}
+function sect(t,title){var l=pub(t);return'<div class="row sp"><h2>'+title+'</h2><a class="btn ghost sm" href="#items" data-f="'+t+'">عرض الكل</a></div>'+(l.length?'<div class="grid">'+l.map(function(i){return card(i,false)}).join("")+'</div>':'<div class="empty">مفيش أغراض منشورة لسه.</div>')}
+
+function home(){
+return'<div class="hero"><h1>ضاع منك حاجة في الجامعة؟ أو لقيت حاجة مش بتاعتك؟</h1><p class="mu">نظام واحد بيجمع المفقودات والموجودات. الطالب يبلّغ ويرفع صورة، والإدارة تراجع وتسلّم الغرض لصاحبه.</p><div class="row"><a class="btn tag" href="#report">بلّغ عن غرض</a><a class="btn ghost" href="#items">دوّر على غرضك</a></div></div>'+
+'<div class="stats"><div class="stat"><b>'+count(function(i){return i.type==="lost"&&i.status==="approved"})+'</b>مفقود دلوقتي</div><div class="stat"><b>'+count(function(i){return i.type==="found"&&i.status==="approved"})+'</b>موجود في الإدارة</div><div class="stat"><b>'+count(function(i){return i.status==="returned"})+'</b>اتسلّم لصاحبه</div></div>'+
+'<div class="steps"><div class="step"><b>١. سجّل دخولك</b>كل طالب له حساب باسمه وكوده الجامعي، والإدارة لها دخول منفصل.</div><div class="step"><b>٢. بلّغ</b>اكتب وصف الغرض وارفع صورته، والإدارة بتراجع البلاغ قبل نشره.</div><div class="step"><b>٣. اطلب الاستلام</b>دوّر بين الأغراض المنشورة وابعت طلب استلام بإثبات، والإدارة توافق وتسلّم.</div></div>'+
+sect("lost","آخر المفقودات")+sect("found","آخر الموجودات")}
+
+function login(){
+var s=amode==="student",reg=s&&aform==="reg";
+return'<h1 class="s">تسجيل الدخول</h1><div class="panel">'+(note?'<div class="note">'+esc(note)+'</div>':'')+
+'<div class="seg"><button data-act="amode" data-m="student" class="'+(s?"on":"")+'">طالب</button><button data-act="amode" data-m="admin" class="'+(s?"":"on")+'">إدارة</button></div>'+
+(s?'<div class="seg"><button data-act="aform" data-m="login" class="'+(reg?"":"on")+'">دخول</button><button data-act="aform" data-m="reg" class="'+(reg?"on":"")+'">حساب جديد</button></div>':'')+
+(reg?'<label for="a_name">الاسم</label><input id="a_name">':'')+
+'<label for="a_id">'+(s?"الكود الجامعي":"اسم المستخدم")+'</label><input id="a_id" autocomplete="username"><label for="a_pw">كلمة المرور</label><input id="a_pw" type="password" autocomplete="current-password">'+
+(s?'':'<p class="mu" style="margin-top:8px;font-size:14px">بيانات تجريبية للإدارة: admin / admin123</p>')+
+'<p></p><button class="btn tag" data-act="auth">'+(reg?"إنشاء الحساب":"دخول")+'</button></div>'}
+
+function report(){var o=rtype==="lost";
+return'<h1 class="s">بلّغ عن غرض</h1><div class="panel"><div class="seg"><button data-act="rtype" data-t="lost" class="'+(o?"on":"")+'">ضاع مني غرض</button><button data-act="rtype" data-t="found" class="'+(o?"":"on")+'">لقيت غرض</button></div>'+
+'<label for="f_title">اسم الغرض</label><input id="f_title" placeholder="مثلاً: محفظة جلد بني">'+
+'<label for="f_cat">النوع</label><select id="f_cat">'+Object.keys(CAT).map(function(c){return"<option>"+c+"</option>"}).join("")+'</select>'+
+'<label for="f_place" id="l_place">'+(o?"آخر مكان كان فيه":"المكان اللي لقيته فيه")+'</label><input id="f_place" placeholder="مثلاً: مدرج ٣">'+
+'<label for="f_date">التاريخ</label><input id="f_date" type="date" value="'+today()+'">'+
+'<label for="f_desc">وصف الغرض</label><textarea id="f_desc" rows="3" placeholder="لون، علامة مميزة، محتويات..."></textarea>'+
+'<label for="f_img">صورة الغرض</label><input id="f_img" type="file" accept="image/*"><div id="prev" style="margin-top:8px"></div>'+
+'<label for="f_contact">رقم تواصل (اختياري)</label><input id="f_contact">'+
+'<p></p><button class="btn tag" data-act="submit">إرسال البلاغ للإدارة</button></div>'}
+
+function listHTML(){
+var r=S.items.filter(function(i){return(i.status==="approved"||i.status==="returned")&&(filter==="all"||i.type===filter)&&(!q||(i.title+i.place+i.desc+i.cat).indexOf(q)>-1)}).reverse();
+return r.length?'<div class="grid">'+r.map(function(i){return card(i,true)}).join("")+'</div>':'<div class="empty">مفيش أغراض مطابقة. جرّب كلمة تانية أو بلّغ عن غرضك.</div>'}
+function items(){return'<h1 class="s">الأغراض</h1><div class="filters"><input id="q" placeholder="ابحث باسم الغرض أو المكان أو الوصف" value="'+esc(q)+'">'+
+[["all","الكل"],["lost","مفقود"],["found","موجود"]].map(function(f){return'<button class="btn ghost sm fb'+(filter===f[0]?" on":"")+'" data-act="filter" data-f="'+f[0]+'">'+f[1]+'</button>'}).join("")+'</div><div id="list">'+listHTML()+'</div>'}
+
+function account(){var u=S.session.id,mine=S.items.filter(function(i){return i.uid===u}).reverse(),cl=S.claims.filter(function(c){return c.uid===u}).reverse();
+return'<h1 class="s">حسابي</h1><h2>بلاغاتي</h2>'+(mine.length?mine.map(function(i){return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+(i.type==="lost"?"مفقود":"موجود")+': '+esc(i.title)+'</b><div class="meta">'+esc(i.place)+' · '+esc(i.date)+'</div></div><span class="badge">'+ST[i.status]+'</span></div>'}).join(""):'<div class="empty">لسه ما بلّغتش عن حاجة.</div>')+
+'<h2>طلبات الاستلام</h2>'+(cl.length?cl.map(function(c){var i=itemById(c.itemId)||{title:"؟"};return'<div class="item"><div class="tx"><b>'+esc(i.title)+'</b><div class="meta">'+esc(c.proof)+'</div></div><span class="badge">'+ST[c.status]+'</span></div>'}).join(""):'<div class="empty">مفيش طلبات استلام.</div>')}
+
+function admin(){
+var pend=S.items.filter(function(i){return i.status==="pending"}),cl=S.claims.filter(function(c){return c.status==="pending"});
+var h='<h1 class="s">لوحة الإدارة</h1><div class="stats"><div class="stat"><b>'+S.users.length+'</b>طلاب مسجّلين</div><div class="stat"><b>'+pend.length+'</b>بلاغات منتظرة</div><div class="stat"><b>'+cl.length+'</b>طلبات استلام</div><div class="stat"><b>'+count(function(i){return i.status==="returned"})+'</b>اتسلّم</div></div>'+
+'<div class="tabs"><button class="btn sm'+(tab==="reports"?"":" ghost")+'" data-act="tab" data-t="reports">البلاغات الجديدة ('+pend.length+')</button><button class="btn sm'+(tab==="claims"?"":" ghost")+'" data-act="tab" data-t="claims">طلبات الاستلام ('+cl.length+')</button></div>';
+if(tab==="reports")return h+(pend.length?pend.map(function(i){return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+(i.type==="lost"?"مفقود":"موجود")+': '+esc(i.title)+'</b><div class="meta">'+esc(i.place)+' · '+esc(i.date)+' · '+esc(i.name)+(i.contact?' ('+esc(i.contact)+')':'')+'<br>'+esc(i.desc)+'</div></div><div class="row"><button class="btn ok sm" data-act="appr" data-id="'+i.id+'">قبول ونشر</button><button class="btn no sm" data-act="rej" data-id="'+i.id+'">رفض</button></div></div>'}).join(""):'<div class="empty">مفيش بلاغات جديدة للمراجعة.</div>');
+return h+(cl.length?cl.map(function(c){var i=itemById(c.itemId)||{title:"؟",cat:""};return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+esc(i.title)+'</b><div class="meta">مقدّم الطلب: '+esc(c.name)+' ('+esc(c.uid)+')<br>الإثبات: '+esc(c.proof)+'</div></div><div class="row"><button class="btn ok sm" data-act="cok" data-id="'+c.id+'">قبول وتسليم</button><button class="btn no sm" data-act="cno" data-id="'+c.id+'">رفض</button></div></div>'}).join(""):'<div class="empty">مفيش طلبات استلام دلوقتي.</div>')}
+
+function renderNav(){var l=[["home","الرئيسية"],["items","الأغراض"]];
+if(stu())l.push(["report","بلّغ"],["account","حسابي"]);else if(adm())l.push(["admin","لوحة الإدارة"]);else l.push(["report","بلّغ"]);
+var h=l.map(function(x){return'<a href="#'+x[0]+'" class="'+(view===x[0]?"on":"")+'">'+x[1]+'</a>'}).join("");
+if(S.session)h+='<span class="who">'+esc(adm()?"الإدارة":S.session.name)+'</span><button data-act="logout">خروج</button>';else h+='<a href="#login" class="'+(view==="login"?"on":"")+'">دخول</a>';
+$("#nav").innerHTML=h}
+function render(){renderNav();$("#main").innerHTML=({home:home,login:login,report:report,items:items,account:account,admin:admin})[view]()}
+function route(){var h=location.hash.slice(1);if(["home","items","report","account","login","admin"].indexOf(h)<0)h="home";
+if((h==="report"||h==="account")&&!stu()){next=h;note="سجّل دخولك كطالب الأول عشان تكمّل.";amode="student";h="login"}
+else if(h==="admin"&&!adm()){next=h;note="الدخول للإدارة بحساب الإدارة فقط.";amode="admin";h="login"}
+else if(h!=="login")note="";
+if(h==="report")img="";view=h;render();window.scrollTo(0,0)}
+
+function openClaim(id){if(!stu()){next="items";note="سجّل دخولك كطالب عشان تبعت طلب استلام.";amode="student";location.hash="login";return}
+var i=itemById(id);if(!i)return;var d=document.createElement("div");d.id="dlg";
+d.innerHTML='<div class="panel" role="dialog" aria-label="طلب استلام"><h2 style="margin-top:0">طلب استلام: '+esc(i.title)+'</h2><label for="c_proof">إثبات إنه بتاعك</label><textarea id="c_proof" rows="3" placeholder="علامة مميزة، محتويات، تفاصيل مفيش غيرك يعرفها..."></textarea><div class="row" style="margin-top:14px"><button class="btn tag" data-act="csend" data-id="'+id+'">إرسال الطلب</button><button class="btn ghost" data-act="cclose">إلغاء</button></div></div>';
+document.body.appendChild(d)}
+
+document.addEventListener("click",async function(e){
+var b=e.target.closest("[data-act]");if(!b){var fl=e.target.closest("a[data-f]");if(fl){filter=fl.dataset.f}if(e.target.id==="dlg")e.target.remove();return}
+var a=b.dataset.act,id=+b.dataset.id,v=function(x){var el=$("#"+x);return el?el.value.trim():""};
+if(a==="amode"){amode=b.dataset.m;render()}
+else if(a==="aform"){aform=b.dataset.m;render()}
+else if(a==="auth"){var uid=v("a_id"),pw=v("a_pw");if(!uid||!pw){say("اكتب البيانات كاملة");return}
+ if(amode==="admin"){if(uid==="admin"&&pw==="admin123"){S.session={role:"admin",id:"admin",name:"الإدارة"}}else{say("بيانات الإدارة غلط");return}}
+ else if(aform==="reg"){if(!v("a_name")){say("اكتب اسمك");return}if(S.users.some(function(u){return u.id===uid})){say("الكود ده مسجّل قبل كده");return}
+  var hh=await H(pw);S.users.push({id:uid,name:v("a_name"),hash:hh});S.session={role:"student",id:uid,name:v("a_name")}}
+ else{var u=S.users.find(function(x){return x.id===uid}),h2=await H(pw);if(!u||u.hash!==h2){say("الكود أو كلمة المرور غلط");return}S.session={role:"student",id:u.id,name:u.name}}
+ save();note="";say("أهلاً "+S.session.name);location.hash=adm()?"admin":(next==="admin"?"home":next||"home");next="home";route()}
+else if(a==="logout"){S.session=null;save();location.hash="home";route()}
+else if(a==="rtype"){rtype=b.dataset.t;document.querySelectorAll(".seg button").forEach(function(s){s.classList.toggle("on",s.dataset.t===rtype)});$("#l_place").textContent=rtype==="lost"?"آخر مكان كان فيه":"المكان اللي لقيته فيه"}
+else if(a==="submit"){if(!v("f_title")||!v("f_place")||!v("f_desc")){say("كمّل اسم الغرض والمكان والوصف");return}
+ var it={id:Date.now(),uid:S.session.id,name:S.session.name,type:rtype,title:v("f_title"),cat:$("#f_cat").value,place:v("f_place"),date:v("f_date"),desc:v("f_desc"),contact:v("f_contact"),img:img,status:"pending"};
+ S.items.push(it);if(!save()){S.items.pop();say("المساحة امتلت، جرّب صورة أصغر");return}say("اتبعت البلاغ للإدارة للمراجعة");location.hash="account"}
+else if(a==="filter"){filter=b.dataset.f;render()}
+else if(a==="claim")openClaim(id);
+else if(a==="cclose")$("#dlg").remove();
+else if(a==="csend"){if(!v("c_proof")){say("اكتب الإثبات");return}S.claims.push({id:Date.now(),itemId:id,uid:S.session.id,name:S.session.name,proof:v("c_proof"),status:"pending"});save();$("#dlg").remove();say("اتبعت طلب الاستلام للإدارة")}
+else if(a==="tab"){tab=b.dataset.t;render()}
+else if(a==="appr"||a==="rej"){itemById(id).status=a==="appr"?"approved":"rejected";save();render();say(a==="appr"?"اتنشر البلاغ":"اترفض البلاغ")}
+else if(a==="cok"||a==="cno"){var c=S.claims.find(function(x){return x.id===id});
+ if(a==="cok"){c.status="approved";var t=itemById(c.itemId);if(t)t.status="returned";S.claims.forEach(function(x){if(x.itemId===c.itemId&&x.status==="pending")x.status="rejected"})}else c.status="rejected";
+ save();render();say(a==="cok"?"اتسلّم الغرض":"اترفض الطلب")}});
+document.addEventListener("input",function(e){if(e.target.id==="q"){q=e.target.value.trim();$("#list").innerHTML=listHTML()}});
+document.addEventListener("change",function(e){if(e.target.id!=="f_img")return;var f=e.target.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);img=c.toDataURL("image/jpeg",.7);$("#prev").innerHTML='<img class="ph" src="'+img+'" alt="معاينة الصورة">'};im.onerror=function(){say("الملف ده مش صورة")};im.src=r.result};r.readAsDataURL(f)});
+window.addEventListener("hashchange",route);
+load();route();
+</script>
+</body>
+</html>
