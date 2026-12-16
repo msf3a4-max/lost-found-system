@@ -5,78 +5,107 @@
 <title>مفقودات الجامعة</title>
 <meta name="claude:search" content="نظام إدارة مفقودات الجامعة: صفحة رئيسية تعرض فكرة النظام والأغراض المفقودة والموجودة، تسجيل دخول منفصل للطلاب والإدارة، بلاغ بوصف ورفع صورة، بحث بين الأغراض، ولوحة إدارة لمراجعة البلاغات وطلبات الاستلام. واجهة عربية بتصميم بطاقات شبيهة بتاجات الحقائب. شبيه بنظام Lost and Found الجامعي.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f6;--card:#fff;--tx:#14213d;--mu:#5d6b82;--bd:#d8dfeb;--ink:#14213d;--on-ink:#fff;--tag:#ffc933;--lost:#d9485f;--found:#0f766e;--ok:#15803d;--soft:#f5f7fb;
+:root{--bg:#eef1f6;--card:#fff;--tx:#0f1b36;--mu:#56627c;--bd:#d9e0ec;--ink:#0f1b36;--on-ink:#fff;--tag:#ffc933;--lost:#d63c55;--found:#0c8579;--ok:#16803c;--soft:#f4f6fb;--onc:#fff;--sh:0 1px 2px rgba(15,27,54,.08),0 6px 18px rgba(15,27,54,.06);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--card:#161d30;--tx:#e8edf7;--mu:#9aa7c0;--bd:#2a3550;--ink:#e8edf7;--on-ink:#0d1220;--lost:#ff7389;--found:#3cc4b4;--ok:#4ade80;--soft:#1b2440}}
-:root[data-theme="dark"]{--bg:#0d1220;--card:#161d30;--tx:#e8edf7;--mu:#9aa7c0;--bd:#2a3550;--ink:#e8edf7;--on-ink:#0d1220;--lost:#ff7389;--found:#3cc4b4;--ok:#4ade80;--soft:#1b2440}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1222;--card:#151d33;--tx:#e9eef9;--mu:#9aa8c3;--bd:#28344f;--ink:#e9eef9;--on-ink:#0c1222;--lost:#ff7b90;--found:#46c9ba;--ok:#4ade80;--soft:#1a2440;--onc:#0c1222;--sh:0 1px 2px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#0c1222;--card:#151d33;--tx:#e9eef9;--mu:#9aa8c3;--bd:#28344f;--ink:#e9eef9;--on-ink:#0c1222;--lost:#ff7b90;--found:#46c9ba;--ok:#4ade80;--soft:#1a2440;--onc:#0c1222;--sh:0 1px 2px rgba(0,0,0,.45)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7;font-size:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic","Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.75;font-size:16px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1,h2,h3,.logo{font-family:"Cairo","Tajawal",system-ui,sans-serif}
 header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:11}
-.bar{max-width:1000px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:19px;color:var(--tx);text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo i{width:26px;height:26px;border-radius:8px 8px 8px 3px;background:var(--tag);display:inline-block;position:relative}
-.logo i::after{content:"";position:absolute;top:5px;inset-inline-start:5px;width:7px;height:7px;border-radius:50%;background:var(--card)}
-nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto;align-items:center}
-nav a,nav button{font:inherit;color:var(--mu);text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:500;font-size:15px;background:none;border:0;cursor:pointer}
-nav a.on{background:var(--ink);color:var(--on-ink)}
-nav .who{font-size:13px;color:var(--mu);padding:0 6px}
-main{max-width:1000px;margin:auto;padding:22px 16px 60px}
-h1{font-size:clamp(28px,6vw,44px);line-height:1.25;margin:0 0 10px;font-weight:800}
-h1.s{font-size:30px}h2{font-size:22px;margin:26px 0 8px}
+.bar{max-width:1040px;margin:auto;padding:8px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;color:var(--tx);text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo i{width:24px;height:28px;border-radius:5px 5px 11px 11px;background:var(--tag);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;top:5px;inset-inline-start:50%;margin-inline-start:-3.5px;width:7px;height:7px;border-radius:50%;background:var(--card)}
+nav{display:flex;gap:2px;margin-inline-start:auto;align-items:center;flex-wrap:wrap}
+nav a,nav button{font:inherit;font-size:15px;font-weight:500;color:var(--mu);text-decoration:none;padding:12px 12px 9px;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+nav a:hover,nav button:hover{color:var(--tx)}
+nav a.on{color:var(--tx);font-weight:700;border-bottom-color:var(--tag)}
+nav .who{font-size:13px;color:var(--mu);padding:0 8px}
+.dot{display:inline-block;min-width:19px;height:19px;border-radius:10px;background:var(--lost);color:var(--onc);font-size:11px;line-height:19px;text-align:center;margin-inline-start:6px;padding:0 5px}
+main{max-width:1040px;margin:auto;padding:26px 18px 56px}
+footer{max-width:1040px;margin:auto;padding:18px;border-top:1px solid var(--bd);color:var(--mu);font-size:14px}
+h1{font-size:clamp(30px,6.5vw,52px);line-height:1.2;margin:0 0 12px;font-weight:900}
+h1.s{font-size:30px}h2{font-size:22px;margin:30px 0 10px;font-weight:800}
 p{margin:0 0 12px}.mu{color:var(--mu)}
-.hero{padding:26px 0 8px;max-width:660px}
-.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--ink);color:var(--on-ink);text-decoration:none;display:inline-block}
-.btn.tag{background:var(--tag);color:#14213d}.btn.ghost{background:transparent;color:var(--tx);border:1.5px solid var(--bd)}
-.btn.ok{background:var(--ok);color:#fff}.btn.no{background:var(--lost);color:#fff}.btn.sm{padding:6px 12px;font-size:14px}
+.hero-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:14px 0 10px}
+.hero p{max-width:52ch;font-size:17px}
+.hero-art{position:relative;height:300px;overflow:hidden}
+.ht{--r:0deg;position:absolute;width:150px;background:var(--card);border:1px solid var(--bd);border-top:6px solid var(--c);border-radius:6px 6px 20px 20px;padding:32px 14px 12px;box-shadow:var(--sh);transform:rotate(var(--r));transform-origin:50% -70px}
+.ht::after{content:"";position:absolute;top:-70px;inset-inline-start:50%;height:78px;border-inline-start:2px solid var(--mu);opacity:.55}
+.ht i{position:absolute;top:10px;inset-inline-start:50%;margin-inline-start:-7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:1.5px solid var(--bd);z-index:1}
+.ht b{display:block;font-size:17px;line-height:1.4}.ht small{color:var(--c);font-weight:700}
+.ht1{--c:var(--lost);--r:-6deg;top:72px;inset-inline-start:4%}
+.ht2{--c:var(--found);--r:5deg;top:96px;inset-inline-end:6%}
+.ht3{--c:var(--ok);--r:-2deg;top:176px;inset-inline-start:34%}
+@media(prefers-reduced-motion:no-preference){.ht{animation:swing 1.6s ease-out both}.ht2{animation-delay:.12s}.ht3{animation-delay:.24s}
+@keyframes swing{0%{transform:rotate(calc(var(--r) + 14deg))}35%{transform:rotate(calc(var(--r) - 7deg))}65%{transform:rotate(calc(var(--r) + 3deg))}100%{transform:rotate(var(--r))}}}
+@media(max-width:760px){.hero-wrap{grid-template-columns:1fr}.hero-art{height:250px}.ht{width:132px}.ht3{inset-inline-start:30%}}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--ink);color:var(--on-ink);text-decoration:none;display:inline-block;transition:transform .08s}
+.btn:active{transform:translateY(1px)}
+.btn.tag{background:var(--tag);color:#14213d;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn.ghost{background:transparent;color:var(--tx);border:1.5px solid var(--bd)}.btn.ghost:hover{border-color:var(--mu)}
+.btn.ok{background:var(--ok);color:var(--onc)}.btn.no{background:var(--lost);color:var(--onc)}.btn.sm{padding:6px 13px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:wait}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible,nav button:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap}.sp{justify-content:space-between;align-items:center}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px}
-.stat b{display:block;font-size:30px;line-height:1.1}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.step{background:var(--soft);border-radius:14px;padding:16px;border:1px dashed var(--bd)}.step b{display:block;margin-bottom:4px}
-.panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;max-width:560px}
-label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
-input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:9px 12px}
+.stats{display:flex;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:22px 0}
+.stat{flex:1 1 140px;padding:14px 20px;color:var(--mu);font-size:14px;border-inline-start:1px solid var(--bd)}
+.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-family:"Cairo",sans-serif;font-size:28px;line-height:1.2;color:var(--tx)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;counter-reset:s;margin-top:6px}
+.step{counter-increment:s;border-top:3px solid var(--ink);padding-top:10px;color:var(--mu)}
+.step b{display:block;color:var(--tx);font-size:17px}
+.step b::before{content:counter(s,arabic-indic);display:inline-grid;place-items:center;width:26px;height:26px;margin-inline-end:8px;border-radius:50%;background:var(--tag);color:#14213d;font-size:14px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px;max-width:560px;box-shadow:var(--sh)}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 5px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:10px 12px}
+input[type=file]{padding:8px}
 .seg{display:flex;gap:6px;margin-bottom:6px}
 .seg button{flex:1;font:inherit;font-weight:700;padding:10px;border-radius:10px;border:1.5px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer}
 .seg button.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
-.seg button.on[data-t="lost"]{background:var(--lost);color:#fff;border-color:var(--lost)}
-.seg button.on[data-t="found"]{background:var(--found);color:#fff;border-color:var(--found)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:14px}
-.tagc{background:var(--card);border:1px solid var(--bd);border-radius:6px 6px 18px 18px;padding:34px 14px 14px;position:relative;border-top:6px solid var(--c)}
+.seg button.on[data-t="lost"]{background:var(--lost);color:var(--onc);border-color:var(--lost)}
+.seg button.on[data-t="found"]{background:var(--found);color:var(--onc);border-color:var(--found)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:14px}
+.tagc{--c:var(--mu);background:var(--card);border:1px solid var(--bd);border-radius:6px 6px 20px 20px;padding:34px 14px 16px;position:relative;border-top:6px solid var(--c);box-shadow:var(--sh)}
 .tagc::before{content:"";position:absolute;top:10px;inset-inline-start:50%;margin-inline-start:-7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:1.5px solid var(--bd)}
-.tagc.lost{--c:var(--lost)}.tagc.found{--c:var(--found)}.tagc.done{opacity:.6}
-.kind{font-weight:800;font-size:13px;color:var(--c)}
-.tagc h3{margin:2px 0 6px;font-size:18px}
+.tagc.lost{--c:var(--lost)}.tagc.found{--c:var(--found)}.tagc.done{opacity:.62}
+.kind{display:inline-block;font-weight:700;font-size:12px;color:var(--onc);background:var(--c);padding:1px 11px;border-radius:999px}
+.tagc h3{margin:6px 0 8px;font-size:19px;line-height:1.4;font-weight:800}
 .meta{font-size:14px;color:var(--mu);margin-bottom:8px}
-.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin-bottom:10px;background:var(--soft)}
+.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:10px;background:var(--soft)}
 .ph0{display:flex;align-items:center;justify-content:center;font-size:44px}
-.th{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--soft);flex:none;display:flex;align-items:center;justify-content:center;font-size:28px}
-.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--bd)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filters input{max-width:260px}
-.fb.on{background:var(--ink);color:var(--on-ink)}
-.item{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.th{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--soft);flex:none;display:flex;align-items:center;justify-content:center;font-size:28px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--bd);color:var(--mu)}
+.b-approved,.b-returned,.c-done{color:var(--ok);border-color:currentColor}
+.b-rejected,.b-disposed,.c-rejected{color:var(--lost);border-color:currentColor}
+.b-claimed,.c-approved{background:var(--tag);color:#14213d;border-color:transparent}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filters input{max-width:280px}
+.fb.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .item .tx{flex:1;min-width:200px}
-.tabs{display:flex;gap:8px;margin:14px 0}
-.empty{padding:26px;text-align:center;color:var(--mu);border:1.5px dashed var(--bd);border-radius:14px}
-.note{background:var(--soft);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px}
-#dlg{position:fixed;inset:0;background:rgba(10,15,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.empty{padding:28px;text-align:center;color:var(--mu);border:1.5px dashed var(--bd);border-radius:12px}
+.note{background:var(--soft);border:1px solid var(--bd);border-inline-start:4px solid var(--tag);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+.nt{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin-bottom:8px}.nt.un{border-inline-start:4px solid var(--tag)}
+.sk{height:300px;border-radius:6px 6px 20px 20px;border:1px solid var(--bd);background:var(--soft)}
+#dlg{position:fixed;inset:0;background:rgba(8,12,26,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 #dlg .panel{width:100%}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline:16px;margin:auto;max-width:420px;background:var(--ink);color:var(--on-ink);padding:12px 16px;border-radius:12px;z-index:60;text-align:center;font-weight:700}
-@media(prefers-reduced-motion:no-preference){.toast{animation:up .25s}@keyframes up{from{transform:translateY(10px);opacity:0}}}
-.dot{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:var(--lost);color:#fff;font-size:11px;line-height:18px;text-align:center;margin-inline-start:6px;padding:0 5px}
-.nt{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-bottom:8px}.nt.un{border-inline-start:4px solid var(--tag)}
+@media(prefers-reduced-motion:no-preference){.toast{animation:up .25s}@keyframes up{from{transform:translateY(10px);opacity:0}}
+#dlg .panel{animation:pop .18s ease-out}@keyframes pop{from{transform:scale(.97);opacity:0}}
+.sk{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{opacity:.5}}}
 @media print{body::before{display:none}body>*:not(#dlg){display:none!important}#dlg{position:static;background:none;padding:0}.noprint{display:none!important}}
 </style>
 </head>
 <body>
 <header><div class="bar"><a class="logo" href="#home"><i></i>مفقودات الجامعة</a><nav id="nav"></nav></div></header>
 <main id="main"></main>
+<footer>مفقودات الجامعة · مشروع تحليل وتصميم النظم</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 var SUPABASE_URL="https://lkfdtimmkvjhglddrxjc.supabase.co",SUPABASE_KEY="sb_publishable_BUsawY45dX9QuyBxOlerXg_gRg-AY0j";
@@ -98,14 +127,14 @@ function cnt(f){return D.pub.filter(f).length}
 
 function card(i,btn){var lost=i.type==="lost";
 return'<div class="tagc '+i.type+(i.status==="returned"?" done":"")+'"><div class="kind">'+(lost?"مفقود":"موجود")+' · '+esc(i.cat)+'</div><h3>'+esc(i.title)+'</h3>'+pic(i,"ph")+'<div class="meta">'+esc(i.place)+' · '+esc(i.event_date||"")+(i.store?'<br>محفوظ في: '+esc(i.store):'')+'</div><p>'+esc(i.descr)+'</p>'+
-(i.status==="returned"?'<span class="badge">اتسلّم لصاحبه</span>':i.status==="claimed"?'<span class="badge">قيد التسليم</span>':btn?'<button class="btn sm" data-act="claim" data-id="'+i.id+'">'+(lost?"أنا لقيته":"ده بتاعي")+'</button>':'')+'</div>'}
+(i.status==="returned"?'<span class="badge b-returned">اتسلّم لصاحبه</span>':i.status==="claimed"?'<span class="badge b-claimed">قيد التسليم</span>':btn?'<button class="btn sm" data-act="claim" data-id="'+i.id+'">'+(lost?"أنا لقيته":"ده بتاعي")+'</button>':'')+'</div>'}
 function sect(t,title){var l=D.pub.filter(function(i){return i.type===t&&i.status==="approved"}).slice(0,3);
 return'<div class="row sp"><h2>'+title+'</h2><a class="btn ghost sm" href="#items" data-f="'+t+'">عرض الكل</a></div>'+(l.length?'<div class="grid">'+l.map(function(i){return card(i,false)}).join("")+'</div>':'<div class="empty">مفيش أغراض منشورة لسه.</div>')}
 
 function home(){
-return'<div class="hero"><h1>ضاع منك حاجة في الجامعة؟ أو لقيت حاجة مش بتاعتك؟</h1><p class="mu">نظام واحد بيجمع المفقودات والموجودات. الطالب يبلّغ ويرفع صورة، والنظام بيطابق ويبلّغك، والإدارة تراجع وتسلّم الغرض لصاحبه.</p><div class="row"><a class="btn tag" href="#report">بلّغ عن غرض</a><a class="btn ghost" href="#items">دوّر على غرضك</a></div></div>'+
+return'<div class="hero-wrap"><div class="hero"><h1>ضاع منك حاجة في الجامعة؟ أو لقيت حاجة مش بتاعتك؟</h1><p class="mu">نظام واحد بيجمع المفقودات والموجودات. الطالب يبلّغ ويرفع صورة، والنظام بيطابق ويبلّغك، والإدارة تراجع وتسلّم الغرض لصاحبه.</p><div class="row"><a class="btn tag" href="#report">بلّغ عن غرض</a><a class="btn ghost" href="#items">دوّر على غرضك</a></div></div><div class="hero-art" aria-hidden="true"><div class="ht ht1"><i></i><b>محفظة جلد بني</b><small>مفقود</small></div><div class="ht ht2"><i></i><b>مفاتيح عليها ميدالية</b><small>موجود</small></div><div class="ht ht3"><i></i><b>اتسلّم لصاحبه</b><small>تم التسليم</small></div></div></div>'+
 '<div class="stats"><div class="stat"><b>'+cnt(function(i){return i.type==="lost"&&i.status==="approved"})+'</b>مفقود دلوقتي</div><div class="stat"><b>'+cnt(function(i){return i.type==="found"&&i.status==="approved"})+'</b>موجود في الإدارة</div><div class="stat"><b>'+cnt(function(i){return i.status==="returned"})+'</b>اتسلّم لصاحبه</div></div>'+
-'<div class="steps"><div class="step"><b>١. سجّل دخولك</b>كل طالب له حساب باسمه وكوده الجامعي، والإدارة لها دخول منفصل.</div><div class="step"><b>٢. بلّغ</b>اكتب وصف الغرض وارفع صورته، والإدارة بتراجع البلاغ قبل نشره. والنظام بيدوّر على مطابقة وبيبعتلك إشعار.</div><div class="step"><b>٣. اطلب الاستلام</b>ابعت طلب بإثبات، ولو اتقبل روح مكتب المفقودات بالكارنيه الجامعي واستلم الإيصال.</div></div>'+
+'<div class="steps"><div class="step"><b>سجّل دخولك</b>كل طالب له حساب باسمه وكوده الجامعي، والإدارة لها دخول منفصل.</div><div class="step"><b>بلّغ</b>اكتب وصف الغرض وارفع صورته، والإدارة بتراجع البلاغ قبل نشره. والنظام بيدوّر على مطابقة وبيبعتلك إشعار.</div><div class="step"><b>اطلب الاستلام</b>ابعت طلب بإثبات، ولو اتقبل روح مكتب المفقودات بالكارنيه الجامعي واستلم الإيصال.</div></div>'+
 sect("lost","آخر المفقودات")+sect("found","آخر الموجودات")}
 
 function login(){var s=amode==="student",reg=s&&aform==="reg";
@@ -136,8 +165,8 @@ function items(){return'<h1 class="s">الأغراض</h1><div class="filters"><i
 
 function account(){
 return'<h1 class="s">حسابي</h1><h2>الإشعارات</h2>'+(D.notes.length?D.notes.map(function(n){return'<div class="nt'+(n.read?"":" un")+'">'+esc(n.text)+'<div class="meta" style="margin:0">'+esc((n.created_at||"").slice(0,10))+'</div></div>'}).join(""):'<div class="empty">مفيش إشعارات.</div>')+
-'<h2>بلاغاتي</h2>'+(D.mine.length?D.mine.map(function(i){return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+(i.type==="lost"?"مفقود":"موجود")+': '+esc(i.title)+'</b><div class="meta">'+esc(i.place)+' · '+esc(i.event_date||"")+'</div></div><span class="badge">'+ST[i.status]+'</span></div>'}).join(""):'<div class="empty">لسه ما بلّغتش عن حاجة.</div>')+
-'<h2>طلبات الاستلام</h2>'+(D.myc.length?D.myc.map(function(c){return'<div class="item"><div class="tx"><b>'+esc(c.items?c.items.title:"؟")+'</b><div class="meta">'+esc(c.proof)+'</div></div><span class="badge">'+CST[c.status]+'</span>'+(c.status==="done"?'<button class="btn ghost sm" data-act="rcpt" data-id="'+c.id+'">الإيصال</button>':'')+'</div>'}).join(""):'<div class="empty">مفيش طلبات استلام.</div>')}
+'<h2>بلاغاتي</h2>'+(D.mine.length?D.mine.map(function(i){return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+(i.type==="lost"?"مفقود":"موجود")+': '+esc(i.title)+'</b><div class="meta">'+esc(i.place)+' · '+esc(i.event_date||"")+'</div></div><span class="badge b-'+i.status+'">'+ST[i.status]+'</span></div>'}).join(""):'<div class="empty">لسه ما بلّغتش عن حاجة.</div>')+
+'<h2>طلبات الاستلام</h2>'+(D.myc.length?D.myc.map(function(c){return'<div class="item"><div class="tx"><b>'+esc(c.items?c.items.title:"؟")+'</b><div class="meta">'+esc(c.proof)+'</div></div><span class="badge c-'+c.status+'">'+CST[c.status]+'</span>'+(c.status==="done"?'<button class="btn ghost sm" data-act="rcpt" data-id="'+c.id+'">الإيصال</button>':'')+'</div>'}).join(""):'<div class="empty">مفيش طلبات استلام.</div>')}
 
 function irow(i,btns){return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+(i.type==="lost"?"مفقود":"موجود")+': '+esc(i.title)+'</b><div class="meta">'+esc(i.place)+' · '+esc(i.event_date||"")+' · '+who(i.profiles)+(i.contact?' · '+esc(i.contact):'')+(i.store?'<br>مكان التخزين: '+esc(i.store):'')+'<br>'+esc(i.descr)+'</div></div><div class="row">'+btns+'</div></div>'}
 function crow(c,btns){var i=c.items||{title:"؟",cat:""};return'<div class="item">'+pic(i,"th")+'<div class="tx"><b>'+esc(i.title)+'</b><div class="meta">مقدّم الطلب: '+who(c.profiles)+'<br>الإثبات: '+esc(c.proof)+'</div></div><div class="row">'+btns+'</div></div>'}
@@ -177,7 +206,7 @@ if((h==="report"||h==="account")&&!stu()){next=h;note="سجّل دخولك كط�
 else if(h==="admin"&&!adm()){next="admin";note="الدخول للإدارة بحساب الإدارة فقط.";amode="admin";h="login"}
 else if(h!=="login")note="";
 if(h==="report")img=null;
-view=h;renderNav();$("#main").innerHTML='<div class="empty">جاري التحميل...</div>';
+view=h;renderNav();$("#main").innerHTML='<div class="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>';
 try{await loadData(h)}catch(e){say("مشكلة في الاتصال بقاعدة البيانات")}
 if(view===h){render();window.scrollTo(0,0);
  if(h==="account"&&D.unread){sb.from("notifications").update({read:true}).eq("user_id",me.id).eq("read",false).then(function(){D.unread=0;renderNav()})}}}
