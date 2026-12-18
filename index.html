@@ -101,6 +101,52 @@ input[type=file]{padding:8px}
 .sk{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{opacity:.5}}}
 @media print{body::before{display:none}body>*:not(#dlg){display:none!important}#dlg{position:static;background:none;padding:0}.noprint{display:none!important}}
 </style>
+
+<style id="lostify-upgrade">
+:root{color-scheme:light;--accent:#f4c542;--accent2:#e4ae16;--ring:rgba(244,197,66,.28)}
+:root[data-theme="dark"]{color-scheme:dark}
+html{scroll-behavior:smooth}
+body{transition:background .22s ease,color .22s ease}
+::selection{background:var(--tag);color:#14213d}
+.bar{min-height:68px}
+.logo{letter-spacing:-.4px}
+.logo i{box-shadow:0 0 0 5px rgba(255,201,51,.13)}
+nav a,nav button{border-radius:9px 9px 0 0;transition:background .18s,color .18s}
+nav a:hover,nav button:hover{background:var(--soft)}
+main{min-height:calc(100vh - 145px)}
+.hero-wrap{padding-top:28px;padding-bottom:22px}
+.hero h1{letter-spacing:-1.4px}
+.hero p{line-height:1.95}
+.hero-art{isolation:isolate}
+.ht,.tagc,.panel,.stats,.item,.nt{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.tagc:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 12px 28px rgba(15,27,54,.11)}
+.panel{box-shadow:var(--sh),0 12px 35px rgba(15,27,54,.035)}
+.btn{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+.btn:hover{filter:brightness(1.045);box-shadow:0 5px 14px rgba(15,27,54,.12)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--tag);outline-offset:3px}
+input,select,textarea{transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--tag);box-shadow:0 0 0 3px var(--ring);outline:0}
+.stat b{font-variant-numeric:tabular-nums}
+.item:hover{border-color:var(--tag);transform:translateY(-1px)}
+.upgrade-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.upgrade-tools select{width:auto;min-width:145px;padding:8px 11px;font-size:14px}
+.upgrade-tools .hint{font-size:13px;color:var(--mu);margin-inline-start:auto}
+.theme-toggle{border:1px solid var(--bd)!important;border-radius:999px!important;padding:7px 12px!important;margin-inline-start:4px;color:var(--tx)!important;background:var(--soft)!important;font-size:13px!important}
+.theme-toggle:hover{border-color:var(--tag)!important}
+.profile-strip{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 18px;margin:0 0 20px;box-shadow:var(--sh)}
+.profile-avatar{width:48px;height:48px;border-radius:14px;background:var(--tag);color:#14213d;display:grid;place-items:center;font:900 22px Cairo,sans-serif;flex:none}
+.profile-strip .profile-meta{flex:1;min-width:180px}.profile-strip .profile-meta b{display:block;font-size:17px}.profile-strip .profile-meta small{color:var(--mu)}
+.profile-mini-stats{display:flex;gap:8px;flex-wrap:wrap}.profile-mini-stats span{background:var(--soft);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--mu)}
+.profile-mini-stats b{color:var(--tx);font-size:15px;margin-inline-end:4px}
+#upgrade-live{position:fixed;inset-inline:14px;top:calc(78px + env(safe-area-inset-top,0px));margin:auto;max-width:420px;z-index:70;pointer-events:none}
+#upgrade-live .live-msg{background:var(--ink);color:var(--on-ink);padding:12px 16px;border-radius:13px;box-shadow:0 12px 30px rgba(0,0,0,.18);font-weight:700;text-align:center;animation:liveIn .2s ease both}
+@keyframes liveIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.empty{background:var(--card)}
+footer{line-height:1.9}
+@media(max-width:760px){.bar{gap:8px;padding:8px 12px}.logo{font-size:18px}nav{width:100%;margin:0;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav a,nav button{white-space:nowrap;padding:9px 10px;font-size:14px}.theme-toggle{margin-inline-start:auto}main{padding:20px 13px 42px}.hero-wrap{padding-top:12px}.upgrade-tools select{flex:1;min-width:120px}.upgrade-tools .hint{width:100%;margin:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body>
 <header><div class="bar"><a class="logo" href="#home"><i></i>مفقودات الجامعة</a><nav id="nav"></nav></div></header>
@@ -266,5 +312,135 @@ r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,900
 if(SUPABASE_URL.indexOf("PASTE")===0){renderNav();$("#main").innerHTML='<h1 class="s">خطوة أخيرة: ربط قاعدة البيانات</h1><div class="panel"><p>افتح الملف <b>index.html</b> وحط رابط مشروع Supabase والمفتاح في أول السكربت (SUPABASE_URL و SUPABASE_KEY).</p></div>'}
 else{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);setMe().then(function(){window.addEventListener("hashchange",route);route()})}
 </script>
+
+<script id="lostify-upgrade-js">
+(function(){
+  'use strict';
+  var root=document.documentElement;
+  var savedTheme='light';
+  try{savedTheme=localStorage.getItem('lostify-theme')||'light'}catch(e){}
+  function applyTheme(theme){
+    theme=theme==='dark'?'dark':'light';
+    root.setAttribute('data-theme',theme);
+    try{localStorage.setItem('lostify-theme',theme)}catch(e){}
+    var b=document.querySelector('[data-theme-toggle]');
+    if(b){b.textContent=theme==='dark'?'☀ الوضع الفاتح':'☾ الوضع الداكن';b.setAttribute('aria-label',theme==='dark'?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن')}
+  }
+  applyTheme(savedTheme);
+
+  var originalRenderNav=window.renderNav;
+  if(typeof originalRenderNav==='function'){
+    window.renderNav=function(){
+      originalRenderNav();
+      var nav=document.getElementById('nav');
+      if(nav&&!nav.querySelector('[data-theme-toggle]')){
+        var b=document.createElement('button');b.type='button';b.className='theme-toggle';b.setAttribute('data-theme-toggle','');nav.appendChild(b);
+      }
+      applyTheme(root.getAttribute('data-theme')||savedTheme);
+    };
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-theme-toggle]');
+    if(t){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')}
+  });
+
+  // Extend the existing search without changing or migrating any Supabase table.
+  var selectedCategory='all',sortMode='newest';
+  var originalListHTML=window.listHTML;
+  if(typeof originalListHTML==='function'){
+    window.listHTML=function(){
+      var rows=(window.D&&Array.isArray(D.pub)?D.pub:[]).filter(function(i){
+        var typeOK=window.filter==='all'||i.type===window.filter;
+        var term=(window.q||'').toLocaleLowerCase('ar');
+        var text=[i.title,i.place,i.descr,i.cat].join(' ').toLocaleLowerCase('ar');
+        var queryOK=!term||text.indexOf(term)>-1;
+        var catOK=selectedCategory==='all'||i.cat===selectedCategory;
+        return typeOK&&queryOK&&catOK;
+      });
+      rows.sort(function(a,b){
+        if(sortMode==='oldest')return new Date(a.created_at||0)-new Date(b.created_at||0);
+        if(sortMode==='az')return String(a.title||'').localeCompare(String(b.title||''),'ar');
+        return new Date(b.created_at||0)-new Date(a.created_at||0);
+      });
+      return rows.length?'<div class="grid">'+rows.map(function(i){return window.card(i,true)}).join('')+'</div>':'<div class="empty">مفيش أغراض مطابقة. جرّب تغيير الفلاتر أو ابحث بكلمة مختلفة.</div>';
+    };
+  }
+  var originalRender=window.render;
+  if(typeof originalRender==='function'){
+    window.render=function(){
+      originalRender();
+      if(window.view==='items'){
+        var filters=document.querySelector('.filters');
+        if(filters&&!document.querySelector('.upgrade-tools')){
+          var tools=document.createElement('div');tools.className='upgrade-tools';
+          var cats=Object.keys(window.CAT||{});
+          tools.innerHTML='<select id="upgrade-category" aria-label="تصفية حسب النوع"><option value="all">كل الأنواع</option>'+cats.map(function(c){return '<option value="'+escapeHTML(c)+'">'+escapeHTML(c)+'</option>'}).join('')+'</select><select id="upgrade-sort" aria-label="ترتيب النتائج"><option value="newest">الأحدث أولاً</option><option value="oldest">الأقدم أولاً</option><option value="az">الاسم أبجدياً</option></select><span class="hint">بحث أسرع + تصفية حسب النوع والترتيب</span>';
+          filters.insertAdjacentElement('afterend',tools);
+          document.getElementById('upgrade-category').value=selectedCategory;
+          document.getElementById('upgrade-sort').value=sortMode;
+          tools.addEventListener('change',function(e){
+            if(e.target.id==='upgrade-category')selectedCategory=e.target.value;
+            if(e.target.id==='upgrade-sort')sortMode=e.target.value;
+            var list=document.getElementById('list');if(list)list.innerHTML=window.listHTML();
+          });
+        }
+      }
+      if(window.view==='account'&&window.me&&!document.querySelector('.profile-strip')){
+        var main=document.getElementById('main');
+        if(main){
+          var mine=Array.isArray(window.D&&D.mine)?D.mine:[];
+          var claims=Array.isArray(window.D&&D.myc)?D.myc:[];
+          var name=window.me.name||'طالب';
+          var profile=document.createElement('section');profile.className='profile-strip';
+          profile.innerHTML='<div class="profile-avatar" aria-hidden="true">'+escapeHTML(name.trim().charAt(0)||'ط')+'</div><div class="profile-meta"><b>'+escapeHTML(name)+'</b><small>الكود الجامعي: '+escapeHTML(window.me.uni_id||'غير متاح')+'</small></div><div class="profile-mini-stats"><span><b>'+mine.length+'</b>بلاغاتي</span><span><b>'+claims.length+'</b>طلبات الاستلام</span><span><b>'+(window.D.unread||0)+'</b>إشعارات غير مقروءة</span></div>';
+          main.insertBefore(profile,main.firstChild);
+        }
+      }
+    };
+  }
+  function escapeHTML(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  // One accessible toast at a time, using the original say(message) interface.
+  window.say=function(message){
+    var host=document.getElementById('upgrade-live');
+    if(!host){host=document.createElement('div');host.id='upgrade-live';host.setAttribute('role','status');host.setAttribute('aria-live','polite');document.body.appendChild(host)}
+    host.innerHTML='<div class="live-msg">'+escapeHTML(message)+'</div>';
+    clearTimeout(window.__lostifyToastTimer);
+    window.__lostifyToastTimer=setTimeout(function(){host.innerHTML=''},3400);
+  };
+
+  // Realtime refresh: subscriptions only listen to existing tables and obey Supabase RLS.
+  var channelStarted=false;
+  function startRealtime(){
+    if(channelStarted||!window.sb||typeof window.sb.channel!=='function')return;
+    channelStarted=true;
+    try{
+      window.sb.channel('lostify-live-updates')
+        .on('postgres_changes',{event:'*',schema:'public',table:'items'},function(){
+          if(['home','items','admin','account'].indexOf(window.view)>-1&&typeof window.route==='function')window.route();
+        })
+        .on('postgres_changes',{event:'*',schema:'public',table:'claims'},function(){
+          if(['admin','account'].indexOf(window.view)>-1&&typeof window.route==='function')window.route();
+        })
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications'},function(){
+          if(window.view==='account'&&typeof window.route==='function')window.route();
+        }).subscribe();
+    }catch(err){channelStarted=false;console.warn('Realtime subscription unavailable:',err)}
+  }
+  var attempts=0;
+  var waitForClient=setInterval(function(){
+    attempts++;
+    if(window.sb){startRealtime();clearInterval(waitForClient)}
+    if(attempts>20)clearInterval(waitForClient);
+  },500);
+
+  // Keep category filtering coherent when the user changes the main lost/found filter.
+  document.addEventListener('click',function(e){
+    var f=e.target.closest('[data-act="filter"]');
+    if(f){selectedCategory='all'}
+  },true);
+})();
+</script>
+
 </body>
 </html>
